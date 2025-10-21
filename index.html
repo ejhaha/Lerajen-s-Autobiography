@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lerajen Obera — Autobiography</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Bible verse typing cursor */
+    #bibleVerse::after {
+      content: '|';
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    /* Gallery layout */
+    .gallery {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gallery .card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      background: #fff;
+      color: #000;
+      width: 250px;
+    }
+
+    .gallery .card img {
+      width: 100%;
+      display: block;
+    }
+
+    .gallery .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+    }
+
+    /* Lightbox / fullscreen popup */
+    #lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    #lightbox span {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    /* Scroll to top button */
+    #topBtn {
+      display: none;
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      padding: 10px 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 5px;
+      background-color: #333;
+      color: #fff;
+      cursor: pointer;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="7a892038-2e78-4612-8bb3-b9753a81fa9c.jpg" alt="Avatar">
+    <h1 style="color: black;">Lerajen Obera</h1>
+
+    <!-- Bible verse typing effect -->
+    <em id="bibleVerse" style="color:black;"></em>
+    <p id="bibleRef" style="color: black;"></p>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>My name is Lerajen Obera. I was born on 14th of October year 2006. I'm a type of person who likes to yap, I can say that I make friends everywhere. I enjoy listening to music, cooking foods, watching movies, spending time with my family and friends and discover new things. My goal in life is to succeed and live with simplicity. I am interested about all things related to technology and constantly striving to expand my knowledge and skills to learn more about programming.</p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <div class="card">
+        <img src="a601d9c5-1216-422d-86dc-1969c897628d.jpg" alt="Gallery 1">
+        <p>Nature vibes 🌿</p>
+      </div>
+      <div class="card">
+        <img src="b3d81324-f056-4bb8-b6dc-83f0ecc65b97.jpg" alt="Gallery 2">
+        <p>Foods</p>
+      </div>
+      <div class="card">
+        <img src="9873c37d-fe2b-4957-8c14-ba072a531bbe.jpg" alt="Gallery 3">
+        <p>Peaceful moments ☀️</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox overlay -->
+  <div id="lightbox">
+    <span id="closeBtn">&times;</span>
+    <img id="lightboxImg" src="" alt="Full Screen Image">
+  </div>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div>Adaptability</div>
+      <div>Active listening</div>
+      <div>Problem Solving</div>
+      <div>Creative</div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2>Journey</h2>
+    <p>My journey is not about reaching destination, but about the ongoing process of growth and transforming along the way. Embracing every challenges and letting each experience to help me grow and shape me into a stronger and wiser version of myself.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Follow me or message me on social media:</p>
+    <div class="social-icons">
+      <a href="https://www.facebook.com/lerajen.obera" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.instagram.com/kowleyraa_" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.tiktok.com/@jheyuhhh" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Lerajen Obera — All rights reserved.
+  </footer>
+
+  <button id="topBtn">↑</button>
+
+  <script>
+    // Scroll to top button
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 200 ? "block" : "none";
+    });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Bible verse typing effect
+    const verseText = '"The Lord will fight for you, and you need to be still."';
+    const verseRef = 'Exodus 14:14';
+    const verseElement = document.getElementById('bibleVerse');
+    const refElement = document.getElementById('bibleRef');
+    let index = 0;
+    function typeVerse() {
+      if (index < verseText.length) {
+        verseElement.textContent += verseText.charAt(index);
+        index++;
+        setTimeout(typeVerse, 100);
+      } else {
+        refElement.textContent = verseRef;
+      }
+    }
+    window.onload = typeVerse;
+
+    // Lightbox functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    document.querySelectorAll('.gallery .card img').forEach(img => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      lightbox.style.display = 'none';
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
